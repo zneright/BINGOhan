@@ -25,6 +25,8 @@ const en = {
   shortcuts: 'Keyboard shortcuts', keyDraw: 'Draw, or pause and resume in Auto-Call', keyVerify: 'Verify winner', keyBanter: 'Pinoy Banter on or off',
   keyVoice: 'Voice on or off', keyEsc: 'Close a window or leave TV mode',
   eventName: 'Event name', eventExample: 'Example: Santos Family Reunion', howMany: 'How many cards', newCards: 'New cards', print: 'Print',
+  welcome: 'Welcome to BINGOhan!', pickStyle: 'How should the caller talk?', pickTheme: 'Pick a theme', letsPlay: "Let's play!",
+  changeLater: 'You can change these any time.',
 };
 
 export type Text = typeof en;
@@ -55,6 +57,8 @@ const fil: Text = {
   shortcuts: 'Keyboard shortcuts', keyDraw: 'Bumola, o i-pause at ituloy sa Auto-Call', keyVerify: 'I-check ang nanalo', keyBanter: 'Pinoy Banter on o off',
   keyVoice: 'Boses on o off', keyEsc: 'Isara ang window o ang TV mode',
   eventName: 'Pangalan ng event', eventExample: 'Halimbawa: Santos Family Reunion', howMany: 'Ilang card', newCards: 'Bagong cards', print: 'I-print',
+  welcome: 'Tuloy po kayo sa BINGOhan!', pickStyle: 'Paano magsasalita ang caller?', pickTheme: 'Pumili ng tema', letsPlay: 'Tara, laro na!',
+  changeLater: 'Puwede mo itong palitan kahit kailan.',
 };
 
 export const TEXT: Record<Language, Text> = { en, fil };

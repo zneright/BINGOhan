@@ -11,9 +11,10 @@ import { PatternPanel } from './components/PatternPanel';
 import { SettingsModal } from './components/SettingsModal';
 import { Stage } from './components/Stage';
 import { VerifyModal } from './components/VerifyModal';
+import { SAMPLE_BALL, WelcomeModal } from './components/WelcomeModal';
 import { WinnerModal } from './components/WinnerModal';
 import { resolvePattern, type Pattern } from './data/patterns';
-import { BANTER } from './data/banter';
+import { BANTER, type BanterStyle } from './data/banter';
 import { THEMES, type ThemeId } from './data/themes';
 import { useAutoCaller } from './hooks/useAutoCaller';
 import { useBingoGame } from './hooks/useBingoGame';
@@ -27,7 +28,7 @@ import { spokenBall } from './lib/bingo';
 import { LanguageContext, TEXT, useText, type Language } from './lib/i18n';
 import { pickVoice, playClip, setVoiceVolume, speak, stopSpeaking, useVoices } from './lib/speech';
 
-type Dialog = 'menu' | 'controls' | 'settings' | 'verify' | 'winner';
+type Dialog = 'welcome' | 'menu' | 'controls' | 'settings' | 'verify' | 'winner';
 
 export function App() {
   const [settings, setSettings] = usePersistentState('bingohan:settings', reviveSettings);
@@ -40,7 +41,8 @@ export function App() {
   const clipOf = (n: number, text: string) => (text === banter.phrases[n] ? `${banter.clip}${n}` : null);
   const t = TEXT[settings.language];
   const [tab, setTab] = useState<'caller' | 'cards'>('caller');
-  const [dialog, setDialog] = useState<Dialog | null>(null);
+  const [welcomed, setWelcomed] = usePersistentState('bingohan:welcomed', (saved) => saved === true);
+  const [dialog, setDialog] = useState<Dialog | null>(welcomed ? null : 'welcome');
   const [tv, setTv] = useState(false);
   const [running, setRunning] = useState(false);
 
@@ -58,6 +60,13 @@ export function App() {
     if (!settings.voice) return;
     duckMusic(true);
     await perform(text, clip);
+    duckMusic(false);
+  };
+
+  const sampleStyle = async (style: BanterStyle) => {
+    const { phrases: lines, clip } = BANTER[style];
+    duckMusic(true);
+    await perform(lines[SAMPLE_BALL], `${clip}${SAMPLE_BALL}`);
     duckMusic(false);
   };
 
@@ -342,6 +351,18 @@ export function App() {
         </div>
       )}
 
+      {dialog === 'welcome' && (
+        <WelcomeModal
+          settings={settings}
+          onChange={change}
+          onSample={(style) => void sampleStyle(style)}
+          onDone={() => {
+            stopSpeaking();
+            setWelcomed(true);
+            setDialog(null);
+          }}
+        />
+      )}
       {dialog === 'menu' && (
         <Modal title={t.menu} onClose={() => setDialog(null)} className="max-w-sm">
           <div className="flex flex-col gap-4">
