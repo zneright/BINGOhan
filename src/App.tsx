@@ -275,9 +275,9 @@ export function App() {
                 <p className="text-center text-[clamp(1rem,1.6vw,2rem)] font-bold tabular-nums">{called.length} / 75</p>
               </aside>
             </div>
-            <div className="shrink-0 sm:h-[42vh]">{board}</div>
-            <Mascot theme={settings.theme} busy={busy} className="!absolute bottom-[1.5vh] left-[2vw] hidden size-14 lg:block" />
-            <div className="flex shrink-0 items-center justify-center gap-3 opacity-60 transition-opacity focus-within:opacity-100 hover:opacity-100">
+            <div className="shrink-0 sm:h-[40vh]">{board}</div>
+            <Mascot theme={settings.theme} busy={busy} className="!absolute bottom-[0.5vh] left-[2vw] hidden size-[10.5vh] lg:block" />
+            <div className="flex shrink-0 items-center justify-center gap-3 lg:min-h-[8.5vh] opacity-60 transition-opacity focus-within:opacity-100 hover:opacity-100">
               <MainButton {...call} className="!w-auto !px-6 !py-1.5 !text-lg" />
               {settings.mode === 'auto' && <CountdownRing countdown={countdown} size={44} />}
               <button type="button" className="btn btn-pop" onClick={openVerify}>
@@ -297,8 +297,8 @@ export function App() {
           <Motif theme={settings.theme} />
           <div className={`mx-auto w-full max-w-[100rem] px-4 pb-8 sm:px-6 ${tab === 'caller' ? 'fit:flex fit:min-h-0 fit:flex-1 fit:flex-col fit:pb-4' : ''}`}>
             <header className="no-print flex items-center gap-3 py-3 short:py-2 lg:gap-5">
-              <Mascot theme={settings.theme} busy={busy} className="-my-2 -mr-1 hidden size-13 shrink-0 min-[26rem]:block lg:-mr-3" />
-              <h1 className="font-display text-2xl leading-none sm:text-3xl">
+              <Mascot theme={settings.theme} busy={busy} className="z-10 -mt-3 -mr-1 -mb-7 hidden size-22 shrink-0 sm:block lg:-mr-3 short:size-20" />
+              <h1 className="font-display text-[1.6rem] leading-none sm:text-3xl xl:text-4xl">
                 BINGO<span className="text-[var(--logo,var(--pop))]">han</span>
               </h1>
               <nav aria-label="Main" className="ml-auto flex gap-2 lg:ml-0">
@@ -311,7 +311,7 @@ export function App() {
                     className={`btn px-3 ${tab === id ? 'btn-accent' : ''}`}
                     onClick={() => showTab(id)}
                   >
-                    <Icon size={18} /> <span className="hidden sm:inline">{t[id]}</span>
+                    <Icon size={18} /> <span className="hidden sm:inline lg:hidden xl:inline">{t[id]}</span>
                   </button>
                 ))}
               </nav>
@@ -344,7 +344,7 @@ export function App() {
                 <section aria-label="Called numbers" className="panel p-4 fit:flex fit:min-h-0 fit:flex-1 fit:flex-col short:p-3">
                   <div className="mb-2 flex shrink-0 items-baseline short:mb-1 justify-between">
                     <h2 className="text-lg font-extrabold">{t.board}</h2>
-                    <Mascot theme={settings.theme} busy={busy} className="-my-4 mr-auto ml-3 size-13 self-center min-[26rem]:hidden" />
+                    <Mascot theme={settings.theme} busy={busy} className="-mt-14 mr-auto -mb-1 ml-3 size-20 self-end sm:hidden" />
                     <p className="font-semibold text-muted tabular-nums">{called.length} / 75</p>
                   </div>
                   <div className="fit:min-h-0 fit:flex-1">{board}</div>

@@ -25,7 +25,7 @@ export function WelcomeModal({ settings, onChange, onSample, onDone }: Props) {
     <Modal title={t.welcome} onClose={onDone} className="max-w-3xl">
       <div className="flex flex-col gap-5">
         <section className="flex flex-col gap-2">
-          <MascotArt theme={settings.theme} className="mascot-hop mx-auto mt-2 h-24 short:hidden" key={settings.theme} />
+          <MascotArt theme={settings.theme} className="mascot-hop mx-auto mt-3 h-32 short:h-20" key={settings.theme} />
           <h3 className="font-extrabold">Wika / Language</h3>
           <Segmented
             label="Wika / Language"
