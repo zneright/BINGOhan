@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 
 /** The public address, for search engines and link previews. Change it if the site moves to its own domain. */
-const SITE = 'https://bingohan-ph.vercel.app';
+const SITE = 'https://bingohan-azure.vercel.app';
 
 /** Fills in the address in index.html, and adds the files that search engines look for. */
 const seo: Plugin = {
