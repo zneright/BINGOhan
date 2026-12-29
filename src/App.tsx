@@ -295,6 +295,7 @@ export function App() {
           <Motif theme={settings.theme} />
           <div className={`mx-auto w-full max-w-[100rem] px-4 pb-8 sm:px-6 ${tab === 'caller' ? 'fit:flex fit:min-h-0 fit:flex-1 fit:flex-col fit:pb-4' : ''}`}>
             <header className="no-print flex items-center gap-3 py-3 short:py-2 lg:gap-5">
+              <img src={`${import.meta.env.BASE_URL}mascot.svg`} alt="" className="-mr-1 hidden size-10 min-[26rem]:block lg:-mr-3" />
               <h1 className="font-display text-2xl leading-none sm:text-3xl">
                 BINGO<span className="text-[var(--logo,var(--pop))]">han</span>
               </h1>

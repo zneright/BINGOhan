@@ -24,6 +24,7 @@ export function WelcomeModal({ settings, onChange, onSample, onDone }: Props) {
     <Modal title={t.welcome} onClose={onDone} className="max-w-3xl">
       <div className="flex flex-col gap-5">
         <section className="flex flex-col gap-2">
+          <img src={`${import.meta.env.BASE_URL}mascot.svg`} alt="" className="mx-auto h-20 short:hidden" />
           <h3 className="font-extrabold">Wika / Language</h3>
           <Segmented
             label="Wika / Language"
