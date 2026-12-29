@@ -3,7 +3,7 @@ import { createContext, useContext } from 'react';
 const en = {
   caller: 'Caller', cards: 'Cards', tvMode: 'TV Mode', exitTv: 'Exit TV Mode', controls: 'Controls', volume: 'Volume', straight: 'Straight', witty: 'Witty', sayIt: 'Say', sayItNote: 'CAPITALS are the stressed part.',
   menu: 'Menu', settings: 'Settings', theme: 'Theme', language: 'Language', close: 'Close',
-  ready: 'Are your cards ready?', pressSpace: 'Press Space for the first ball.', rolling: 'Here it comes...', last5: 'Last 5',
+  ready: 'Are your cards ready?', pressSpace: 'Press Space for the first ball.', tapFirst: 'Tap the button for the first ball.', rolling: 'Here it comes...', last5: 'Last 5',
   board: 'Master Board', draw: 'Draw!', reveal: 'Reveal it!', noBalls: 'All balls are out',
   start: 'Start', pause: 'Pause', resume: 'Resume', manual: 'Manual', auto: 'Auto-Call', custom: 'Custom',
   countdownNote: 'The countdown starts when the ball comes out.',
@@ -35,7 +35,7 @@ export type Language = 'en' | 'fil';
 const fil: Text = {
   caller: 'Bolahan', cards: 'Mga Card', tvMode: 'TV Mode', exitTv: 'Isara ang TV Mode', controls: 'Controls', volume: 'Lakas', straight: 'Diretso', witty: 'Pakwela', sayIt: 'Bigkas', sayItNote: 'Ang MALALAKING TITIK ang binibigyan ng diin.',
   menu: 'Menu', settings: 'Settings', theme: 'Tema', language: 'Wika', close: 'Isara',
-  ready: 'Handa na ba ang mga card ninyo?', pressSpace: 'Pindutin ang Space para sa unang bola.', rolling: 'Ayan na, ayan na...', last5: 'Huling 5',
+  ready: 'Handa na ba ang mga card ninyo?', pressSpace: 'Pindutin ang Space para sa unang bola.', tapFirst: 'Pindutin ang button para sa unang bola.', rolling: 'Ayan na, ayan na...', last5: 'Huling 5',
   board: 'Mga Natawag', draw: 'Bola Na!', reveal: 'Ilabas na!', noBalls: 'Ubos na ang bola',
   start: 'Simulan', pause: 'Sandali', resume: 'Ituloy', manual: 'Manual', auto: 'Auto-Call', custom: 'Iba pa',
   countdownNote: 'Nagsisimula ang bilang paglabas ng bola.',

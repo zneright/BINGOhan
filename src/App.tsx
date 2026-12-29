@@ -298,7 +298,7 @@ export function App() {
           <div className={`mx-auto w-full max-w-[100rem] px-4 pb-8 sm:px-6 ${tab === 'caller' ? 'fit:flex fit:min-h-0 fit:flex-1 fit:flex-col fit:pb-4' : ''}`}>
             <header className="no-print flex items-center gap-3 py-3 short:py-2 lg:gap-5">
               <Mascot theme={settings.theme} busy={busy} className="z-10 -mt-3 -mr-1 -mb-7 hidden size-22 shrink-0 sm:block lg:-mr-3 short:size-20" />
-              <h1 className="font-display text-[1.6rem] leading-none sm:text-3xl xl:text-4xl">
+              <h1 className="font-display text-[clamp(1rem,calc(15.6vw-33px),1.6rem)] leading-none sm:text-3xl xl:text-4xl">
                 BINGO<span className="text-[var(--logo,var(--pop))]">han</span>
               </h1>
               <nav aria-label="Main" className="ml-auto flex gap-2 lg:ml-0">
@@ -333,7 +333,11 @@ export function App() {
               <main><CardsTab settings={settings} onChange={change} /></main>
             ) : (
               <main className="flex min-w-0 flex-col gap-4 fit:min-h-0 fit:flex-1 short:gap-2.5">
-                <div className="panel shrink-0 px-6 py-4 short:py-2.5">{stage}</div>
+                <div className="relative shrink-0">
+                  <div className="panel px-6 py-4 short:py-2.5">{stage}</div>
+                  {/* On phones the header has no room for it, so it stands on the corner of this panel. */}
+                  <Mascot theme={settings.theme} busy={busy} className={`!absolute -top-5 -left-2.5 size-20 sm:hidden ${busy ? 'z-10' : 'z-40'}`} />
+                </div>
                 <div className="flex shrink-0 flex-wrap items-center gap-4 pb-1.5">
                   <MainButton {...call} className="!w-auto min-w-52 flex-[2] short:!min-h-12 short:!py-1.5" />
                   {settings.mode === 'auto' && <CountdownRing countdown={countdown} size={64} />}
@@ -344,7 +348,6 @@ export function App() {
                 <section aria-label="Called numbers" className="panel p-4 fit:flex fit:min-h-0 fit:flex-1 fit:flex-col short:p-3">
                   <div className="mb-2 flex shrink-0 items-baseline short:mb-1 justify-between">
                     <h2 className="text-lg font-extrabold">{t.board}</h2>
-                    <Mascot theme={settings.theme} busy={busy} className="-mt-14 mr-auto -mb-1 ml-3 size-20 self-end sm:hidden" />
                     <p className="font-semibold text-muted tabular-nums">{called.length} / 75</p>
                   </div>
                   <div className="fit:min-h-0 fit:flex-1">{board}</div>

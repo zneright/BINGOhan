@@ -617,17 +617,12 @@
 /* Fades instead of growing, because these shapes are placed with a transform of their own. */
 .mascot-pulse { animation: twinkle 0.7s ease-in-out infinite alternate; }
 .mascot-says {
-  @apply pointer-events-none absolute top-full left-1/2 z-20 mt-1 w-max max-w-[80vw] rounded-2xl border-2 border-ink bg-panel px-3 py-1 text-center text-sm font-bold text-ink;
-  translate: -50% 0;
+  @apply pointer-events-none absolute top-1/2 left-full z-20 ml-1 w-max max-w-[calc(100vw-6.5rem)] rounded-2xl border-2 border-ink bg-panel px-3 py-1 text-sm font-bold text-ink;
+  translate: 0 -50%;
 }
 .mascot-says::before {
   content: '';
-  @apply absolute -top-[7px] left-1/2 size-2.5 -translate-x-1/2 rotate-45 border-t-2 border-l-2 border-ink bg-panel;
-}
-/* From here up the mascot sits at the left edge, so it speaks to the right. */
-@media (min-width: 40rem) {
-  .mascot-says { @apply top-1/2 left-full mt-0 ml-2 whitespace-nowrap; translate: 0 -50%; }
-  .mascot-says::before { @apply top-1/2 -left-[7px] translate-x-0 -translate-y-1/2 border-t-0 border-b-2; }
+  @apply absolute top-1/2 -left-[7px] size-2.5 -translate-y-1/2 rotate-45 border-b-2 border-l-2 border-ink bg-panel;
 }
 @keyframes mascot-hop {
   0%, 100% { transform: none; }

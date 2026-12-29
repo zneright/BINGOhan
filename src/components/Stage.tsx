@@ -47,7 +47,10 @@ export function Stage({ phase, current, phrase, pictured, called, tv, theme }: P
           {phase === 'idle' && (
             <>
               <p className={`font-bold text-balance leading-tight ${phraseSize}`}>{t.ready}</p>
-              <p className="text-lg text-muted">{t.pressSpace}</p>
+              <p className="text-lg text-muted">
+                <span className="pointer-coarse:hidden">{t.pressSpace}</span>
+                <span className="hidden pointer-coarse:inline">{t.tapFirst}</span>
+              </p>
             </>
           )}
           {phase === 'rolling' && (
