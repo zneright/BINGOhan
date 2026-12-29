@@ -1,0 +1,10 @@
+node_modules
+dist
+*.local
+.env*
+.vercel
+.claude
+__pycache__
+
+# Listening samples made while choosing the voice; the app does not use them
+samples
