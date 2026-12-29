@@ -4,6 +4,7 @@ import { CardsTab } from './components/CardsTab';
 import { ControlPanel, MainButton, type CallControls } from './components/ControlPanel';
 import { Modal, Segmented } from './components/controls';
 import { CountdownRing } from './components/CountdownRing';
+import { Mascot } from './components/Mascot';
 import { MasterBoard } from './components/MasterBoard';
 import { Motif } from './components/Motif';
 import { PatternGrid, useShownMask } from './components/PatternGrid';
@@ -275,6 +276,7 @@ export function App() {
               </aside>
             </div>
             <div className="shrink-0 sm:h-[42vh]">{board}</div>
+            <Mascot theme={settings.theme} busy={busy} className="!absolute bottom-[1.5vh] left-[2vw] hidden size-14 lg:block" />
             <div className="flex shrink-0 items-center justify-center gap-3 opacity-60 transition-opacity focus-within:opacity-100 hover:opacity-100">
               <MainButton {...call} className="!w-auto !px-6 !py-1.5 !text-lg" />
               {settings.mode === 'auto' && <CountdownRing countdown={countdown} size={44} />}
@@ -295,7 +297,7 @@ export function App() {
           <Motif theme={settings.theme} />
           <div className={`mx-auto w-full max-w-[100rem] px-4 pb-8 sm:px-6 ${tab === 'caller' ? 'fit:flex fit:min-h-0 fit:flex-1 fit:flex-col fit:pb-4' : ''}`}>
             <header className="no-print flex items-center gap-3 py-3 short:py-2 lg:gap-5">
-              <img src={`${import.meta.env.BASE_URL}mascot.svg`} alt="" className="-mr-1 hidden size-10 min-[26rem]:block lg:-mr-3" />
+              <Mascot theme={settings.theme} busy={busy} className="-my-2 -mr-1 hidden size-13 shrink-0 min-[26rem]:block lg:-mr-3" />
               <h1 className="font-display text-2xl leading-none sm:text-3xl">
                 BINGO<span className="text-[var(--logo,var(--pop))]">han</span>
               </h1>
@@ -342,6 +344,7 @@ export function App() {
                 <section aria-label="Called numbers" className="panel p-4 fit:flex fit:min-h-0 fit:flex-1 fit:flex-col short:p-3">
                   <div className="mb-2 flex shrink-0 items-baseline short:mb-1 justify-between">
                     <h2 className="text-lg font-extrabold">{t.board}</h2>
+                    <Mascot theme={settings.theme} busy={busy} className="-my-4 mr-auto ml-3 size-13 self-center min-[26rem]:hidden" />
                     <p className="font-semibold text-muted tabular-nums">{called.length} / 75</p>
                   </div>
                   <div className="fit:min-h-0 fit:flex-1">{board}</div>

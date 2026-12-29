@@ -4,6 +4,7 @@ import { THEMES } from '../data/themes';
 import { LETTERS } from '../lib/bingo';
 import { useText } from '../lib/i18n';
 import type { Settings } from '../lib/settings';
+import { MascotArt } from './Mascot';
 import { Modal, Segmented } from './controls';
 
 /** The ball whose phrase shows the difference between the two styles. */
@@ -24,7 +25,7 @@ export function WelcomeModal({ settings, onChange, onSample, onDone }: Props) {
     <Modal title={t.welcome} onClose={onDone} className="max-w-3xl">
       <div className="flex flex-col gap-5">
         <section className="flex flex-col gap-2">
-          <img src={`${import.meta.env.BASE_URL}mascot.svg`} alt="" className="mx-auto h-20 short:hidden" />
+          <MascotArt theme={settings.theme} className="mascot-hop mx-auto mt-2 h-24 short:hidden" key={settings.theme} />
           <h3 className="font-extrabold">Wika / Language</h3>
           <Segmented
             label="Wika / Language"
