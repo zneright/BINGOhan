@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fil" data-theme="perya">
+<html lang="en" data-theme="perya">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -75,7 +75,12 @@
           <i style="--n: 0; --c: #35d3f2"><b>B</b></i><i style="--n: 1; --c: #ff5fab"><b>I</b></i><i style="--n: 2; --c: #ffd447"><b>N</b></i><i style="--n: 3; --c: #4fe08a"><b>G</b></i><i style="--n: 4; --c: #ff9145"><b>O</b></i>
         </div>
       </div>
-      <p style="margin: 0.5rem 0 0">Binobola na...</p>
+      <p style="margin: 0.5rem 0 0">Rolling the balls...</p>
+      <script>
+        try {
+          if (JSON.parse(localStorage.getItem('bingohan:settings')).language === 'fil') document.querySelector('#loader p').textContent = 'Binobola na...';
+        } catch {}
+      </script>
     </div>
     <div id="root">
       <!-- Shown until the app starts, and read by search engines and link previews. -->

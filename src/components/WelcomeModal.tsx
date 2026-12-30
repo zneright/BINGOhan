@@ -1,20 +1,17 @@
-import { Check, Volume2 } from 'lucide-react';
-import { BANTER, type BanterStyle } from '../data/banter';
+import { Check } from 'lucide-react';
 import { THEMES } from '../data/themes';
 import { LETTERS } from '../lib/bingo';
 import { useText } from '../lib/i18n';
 import type { Settings } from '../lib/settings';
 import { MascotArt } from './Mascot';
 import { Modal, Segmented } from './controls';
-
-/** The ball whose phrase shows the difference between the two styles. */
-export const SAMPLE_BALL = 4;
+import { StylePicker, type CallStyle } from './StylePicker';
 
 interface Props {
   settings: Settings;
   onChange: (patch: Partial<Settings>) => void;
   /** Speaks a sample in the style that was picked. */
-  onSample: (style: BanterStyle) => void;
+  onSample: (style: CallStyle) => void;
   onDone: () => void;
 }
 
@@ -26,40 +23,18 @@ export function WelcomeModal({ settings, onChange, onSample, onDone }: Props) {
       <div className="flex flex-col gap-5">
         <section className="flex flex-col gap-2">
           <MascotArt theme={settings.theme} className="mascot-hop mx-auto mt-3 h-32 short:h-20" key={settings.theme} />
-          <h3 className="font-extrabold">Wika / Language</h3>
+          <h3 className="font-extrabold">Language / Wika</h3>
           <Segmented
-            label="Wika / Language"
+            label="Language / Wika"
             value={settings.language}
             onChange={(language) => onChange({ language })}
-            options={[{ value: 'fil', label: 'Tagalog' }, { value: 'en', label: 'English' }]}
+            options={[{ value: 'en', label: 'English' }, { value: 'fil', label: 'Tagalog' }]}
           />
         </section>
 
         <section className="flex flex-col gap-2">
           <h3 className="font-extrabold">{t.pickStyle}</h3>
-          <div className="grid gap-2 sm:grid-cols-2">
-            {(['straight', 'witty'] as const).map((style) => {
-              const on = settings.banterStyle === style;
-              return (
-                <button
-                  key={style}
-                  type="button"
-                  aria-pressed={on}
-                  className={`btn min-h-14 justify-between text-left ${on ? 'btn-accent' : ''}`}
-                  onClick={() => {
-                    onChange({ banterStyle: style });
-                    onSample(style);
-                  }}
-                >
-                  <span className="min-w-0">
-                    <span className="block leading-tight font-extrabold">{t[style]}</span>
-                    <span className="block text-sm leading-tight">“{BANTER[style].phrases[SAMPLE_BALL]}”</span>
-                  </span>
-                  <Volume2 size={20} className="shrink-0" />
-                </button>
-              );
-            })}
-          </div>
+          <StylePicker settings={settings} onChange={onChange} onSample={onSample} />
         </section>
 
         <section className="flex flex-col gap-2">

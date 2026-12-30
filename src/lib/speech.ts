@@ -10,8 +10,14 @@ const rank = (voice: SpeechSynthesisVoice): number => {
   return i === -1 ? PREFERRED.length : i;
 };
 
-export function pickVoice(voices: SpeechSynthesisVoice[], uri: string | null): SpeechSynthesisVoice | null {
-  return voices.find((v) => v.voiceURI === uri) ?? voices[0] ?? null;
+/** The chosen voice, or else a good one: English for plain numbers, Filipino first for the phrases. */
+export function pickVoice(voices: SpeechSynthesisVoice[], uri: string | null, english: boolean): SpeechSynthesisVoice | null {
+  const best = english
+    ? (voices.find((v) => v.name === 'Google US English') ??
+      voices.find((v) => /^en[-_]US/i.test(v.lang)) ??
+      voices.find((v) => /^en/i.test(v.lang)))
+    : undefined;
+  return voices.find((v) => v.voiceURI === uri) ?? best ?? voices[0] ?? null;
 }
 
 /** Installed voices, Filipino first. Browsers often load these late. */

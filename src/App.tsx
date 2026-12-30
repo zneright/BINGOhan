@@ -1,7 +1,7 @@
-import { Grid3x3, Maximize, Menu, Mic, Minimize, Palette, Settings as Gear, SlidersHorizontal, Trophy } from 'lucide-react';
+import { Grid3x3, Maximize, Menu, Mic, Minimize, Palette, Settings as Gear, RotateCcw, Trophy } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CardsTab } from './components/CardsTab';
-import { ControlPanel, MainButton, type CallControls } from './components/ControlPanel';
+import { MainButton, type CallControls } from './components/MainButton';
 import { Modal, Segmented } from './components/controls';
 import { CountdownRing } from './components/CountdownRing';
 import { Mascot } from './components/Mascot';
@@ -12,10 +12,11 @@ import { PatternPanel } from './components/PatternPanel';
 import { SettingsModal } from './components/SettingsModal';
 import { Stage } from './components/Stage';
 import { VerifyModal } from './components/VerifyModal';
-import { SAMPLE_BALL, WelcomeModal } from './components/WelcomeModal';
+import { SAMPLE_BALL, type CallStyle } from './components/StylePicker';
+import { WelcomeModal } from './components/WelcomeModal';
 import { WinnerModal } from './components/WinnerModal';
 import { resolvePattern, type Pattern } from './data/patterns';
-import { BANTER, type BanterStyle } from './data/banter';
+import { BANTER } from './data/banter';
 import { THEMES, type ThemeId } from './data/themes';
 import { useAutoCaller } from './hooks/useAutoCaller';
 import { useBingoGame } from './hooks/useBingoGame';
@@ -29,7 +30,7 @@ import { spokenBall } from './lib/bingo';
 import { LanguageContext, TEXT, useText, type Language } from './lib/i18n';
 import { pickVoice, playClip, setVoiceVolume, speak, stopSpeaking, useVoices } from './lib/speech';
 
-type Dialog = 'welcome' | 'menu' | 'controls' | 'settings' | 'verify' | 'winner';
+type Dialog = 'welcome' | 'menu' | 'settings' | 'verify' | 'winner';
 
 export function App() {
   const [settings, setSettings] = usePersistentState('bingohan:settings', reviveSettings);
@@ -48,13 +49,13 @@ export function App() {
   const [running, setRunning] = useState(false);
 
   const voices = useVoices();
-  const voice = pickVoice(voices, settings.voiceURI);
 
   const phraseFor = (n: number) =>
     settings.banter ? (phrases[n] ?? banter.phrases[n]).trim() || null : null;
   /** The recorded caller, or a browser voice if the host picked one or there is no recording. */
-  const perform = async (text: string, clip: string | null) => {
-    if (clip && settings.voiceURI === null && (await playClip(clip, settings.rate))) return;
+  const perform = async (text: string, clip: string | null, uri = settings.voiceURI, english = !settings.banter) => {
+    const voice = pickVoice(voices, uri, english);
+    if (clip && (uri === null || !voice) && (await playClip(clip, settings.rate))) return;
     await speak(text, voice, settings.rate);
   };
   const say = async (text: string, clip: string | null) => {
@@ -64,10 +65,11 @@ export function App() {
     duckMusic(false);
   };
 
-  const sampleStyle = async (style: BanterStyle) => {
-    const { phrases: lines, clip } = BANTER[style];
+  /** Plays one call, even when the voice is switched off. */
+  const sample = async (style: CallStyle = settings.banter ? settings.banterStyle : 'none') => {
     duckMusic(true);
-    await perform(lines[SAMPLE_BALL], `${clip}${SAMPLE_BALL}`);
+    if (style === 'none') await perform(spokenBall(SAMPLE_BALL), `n${SAMPLE_BALL}`, settings.voiceURI, true);
+    else await perform(BANTER[style].phrases[SAMPLE_BALL], `${BANTER[style].clip}${SAMPLE_BALL}`, settings.banter ? settings.voiceURI : settings.voiceURI || null);
     duckMusic(false);
   };
 
@@ -81,7 +83,12 @@ export function App() {
 
   const change = useCallback(
     (patch: Partial<Settings>) => {
-      setSettings((now) => ({ ...now, ...patch }));
+      setSettings((now) => ({
+        ...now,
+        // Browser voices misread the Tagalog phrases, so switching them on brings in the recorded caller.
+        ...(patch.banter && !now.banter && now.voiceURI === '' ? { voiceURI: null } : {}),
+        ...patch,
+      }));
       if (patch.mode) setRunning(false);
       if (patch.voice === false) stopSpeaking();
     },
@@ -257,7 +264,6 @@ export function App() {
   const board = <MasterBoard called={called} latest={phase === 'revealed' ? current : null} fill={tv} />;
 
   const actions = [
-    ...(tab === 'caller' ? [{ id: 'controls', label: t.controls, Icon: SlidersHorizontal, run: () => setDialog('controls') }] : []),
     { id: 'tv', label: t.tvMode, Icon: Maximize, run: () => (setDialog(null), toggleTv()) },
     { id: 'settings', label: t.settings, Icon: Gear, run: () => setDialog('settings') },
   ];
@@ -283,8 +289,11 @@ export function App() {
               <button type="button" className="btn btn-pop" onClick={openVerify}>
                 <Trophy size={18} /> BINGO!
               </button>
-              <button type="button" className="btn" onClick={() => setDialog('controls')}>
-                <SlidersHorizontal size={18} /> {t.controls}
+              <button type="button" className="btn" onClick={newGame} disabled={count === 0}>
+                <RotateCcw size={18} /> {t.newGame}
+              </button>
+              <button type="button" className="btn" onClick={() => setDialog('settings')}>
+                <Gear size={18} /> {t.settings}
               </button>
               <button type="button" className="btn" onClick={toggleTv}>
                 <Minimize size={18} /> {t.exitTv}
@@ -346,9 +355,14 @@ export function App() {
                   </button>
                 </div>
                 <section aria-label="Called numbers" className="panel p-4 fit:flex fit:min-h-0 fit:flex-1 fit:flex-col short:p-3">
-                  <div className="mb-2 flex shrink-0 items-baseline short:mb-1 justify-between">
-                    <h2 className="text-lg font-extrabold">{t.board}</h2>
-                    <p className="font-semibold text-muted tabular-nums">{called.length} / 75</p>
+                  <div className="mb-2 flex shrink-0 items-center gap-2 whitespace-nowrap short:mb-1 max-[22rem]:gap-1">
+                    <h2 className="text-lg font-extrabold max-[22rem]:text-base">{t.board}</h2>
+                    {count > 0 && (
+                      <button type="button" className="btn ml-auto !min-h-8 !px-3 !py-0.5 text-sm max-[22rem]:!px-2" onClick={newGame}>
+                        <RotateCcw size={15} className="max-[22rem]:hidden" /> {t.newGame}
+                      </button>
+                    )}
+                    <p className="ml-auto font-semibold text-muted tabular-nums max-[22rem]:text-sm">{called.length} / 75</p>
                   </div>
                   <div className="fit:min-h-0 fit:flex-1">{board}</div>
                 </section>
@@ -362,7 +376,7 @@ export function App() {
         <WelcomeModal
           settings={settings}
           onChange={change}
-          onSample={(style) => void sampleStyle(style)}
+          onSample={(style) => void sample(style)}
           onDone={() => {
             stopSpeaking();
             setWelcomed(true);
@@ -383,20 +397,6 @@ export function App() {
           </div>
         </Modal>
       )}
-      {dialog === 'controls' && (
-        <Modal title={t.controls} onClose={() => setDialog(null)} className="max-w-3xl">
-          <div className="grid items-start gap-5 md:grid-cols-2">
-            <ControlPanel
-              settings={settings}
-              onChange={change}
-              started={count > 0}
-              onNewGame={newGame}
-              onSampleVoice={() => void perform(banter.phrases[1], `${banter.clip}1`)}
-            />
-            <PatternPanel settings={settings} onChange={change} pattern={pattern} spinning={spinningId !== null} onSpin={spin} />
-          </div>
-        </Modal>
-      )}
       {dialog === 'settings' && (
         <SettingsModal
           settings={settings}
@@ -405,6 +405,8 @@ export function App() {
           onPhrases={setPhrases}
           voices={voices}
           onTest={(text, n) => void perform(text, clipOf(n, text))}
+          onSample={(style) => void sample(style)}
+          pattern={<PatternPanel settings={settings} onChange={change} pattern={pattern} spinning={spinningId !== null} onSpin={spin} />}
           onClose={() => setDialog(null)}
         />
       )}

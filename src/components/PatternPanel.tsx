@@ -28,7 +28,7 @@ export function PatternPanel({ settings, onChange, pattern, spinning, onSpin }: 
     });
 
   return (
-    <section aria-label="Winning condition" className="panel flex flex-col gap-3 p-4">
+    <div className="flex flex-col gap-3">
       <Segmented
         label="Winning condition"
         value={settings.usePattern ? 'pattern' : 'free'}
@@ -71,6 +71,6 @@ export function PatternPanel({ settings, onChange, pattern, spinning, onSpin }: 
           </button>
         </>
       )}
-    </section>
+    </div>
   );
 }

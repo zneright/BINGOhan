@@ -16,7 +16,7 @@ export interface Settings {
   voiceVolume: number;
   sfxVolume: number;
   musicVolume: number;
-  /** A browser voice, or null for the recorded Pinoy caller. */
+  /** A browser voice, '' for the best browser voice there is, or null for the recorded Pinoy caller. */
   voiceURI: string | null;
   rate: number;
   mode: 'manual' | 'auto';
@@ -33,8 +33,8 @@ export const DEFAULT_VOLUME = 60;
 
 export const DEFAULT_SETTINGS: Settings = {
   theme: 'perya',
-  language: 'fil',
-  banter: true,
+  language: 'en',
+  banter: false,
   banterStyle: 'straight',
   voice: true,
   sfx: true,
@@ -42,7 +42,7 @@ export const DEFAULT_SETTINGS: Settings = {
   voiceVolume: 100,
   sfxVolume: DEFAULT_VOLUME,
   musicVolume: DEFAULT_VOLUME,
-  voiceURI: null,
+  voiceURI: '',
   rate: 1,
   mode: 'manual',
   seconds: 8,

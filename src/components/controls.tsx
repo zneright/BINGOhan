@@ -69,10 +69,12 @@ interface ModalProps {
   onClose: () => void;
   children: ReactNode;
   className?: string;
+  /** Stays in place under the title while the rest scrolls. */
+  bar?: ReactNode;
 }
 
 /** Native dialog: focus stays inside, Esc closes it, and it works in fullscreen. */
-export function Modal({ title, onClose, children, className = 'max-w-2xl' }: ModalProps) {
+export function Modal({ title, onClose, children, className = 'max-w-2xl', bar }: ModalProps) {
   const t = useText();
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -101,6 +103,7 @@ export function Modal({ title, onClose, children, className = 'max-w-2xl' }: Mod
             <X size={20} />
           </button>
         </header>
+        {bar}
         <div className="overflow-y-auto p-5">{children}</div>
       </div>
     </dialog>
